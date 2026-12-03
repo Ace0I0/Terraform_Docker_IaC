@@ -1,4 +1,4 @@
-# Cybersecurity Log Collection with Terraform and Docker
+# (Option 3) Cybersecurity Log Collection with Terraform and Docker
 
 ## Project Overview
 
