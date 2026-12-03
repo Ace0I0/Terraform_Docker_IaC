@@ -48,6 +48,9 @@ jobs:
           docker ps
           docker network inspect cybersecurity-network
 
+      - name: Test cybersecurity application
+        run: bash tests/verify.sh
+
       - name: Destroy infrastructure
         if: ${{ always() && steps.deploy.outcome != 'skipped' }}
         run: terraform destroy -auto-approve -input=false
