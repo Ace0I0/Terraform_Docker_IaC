@@ -35,3 +35,19 @@ jobs:
 
       - name: Validate Terraform
         run: terraform validate
+
+      - name: Plan infrastructure
+        run: terraform plan -input=false -out=tfplan
+
+      - name: Deploy infrastructure
+        id: deploy
+        run: terraform apply -input=false tfplan
+
+      - name: Verify deployed infrastructure
+        run: |
+          docker ps
+          docker network inspect cybersecurity-network
+
+      - name: Destroy infrastructure
+        if: ${{ always() && steps.deploy.outcome != 'skipped' }}
+        run: terraform destroy -auto-approve -input=false
